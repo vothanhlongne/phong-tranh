@@ -1,0 +1,15 @@
+{
+  "name": "Phòng tranh – Hoạt động 3 cầu 30 cm",
+  "short_name": "Phòng tranh STEM",
+  "description": "Học liệu số tương tác: tổ chức Hoạt động 3 bài STEM cầu vượt nhịp 30 cm bằng kỹ thuật phòng tranh (Công nghệ 10).",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1f3864",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
