@@ -394,7 +394,7 @@ const BL='#1f6fe0',RD='#d93636',GR='#9aa4b5';
 
 /* ---------- bridge drawings ---------- */
 function L(x1,y1,x2,y2,c,w=3){return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`}
-function bridge(type,o={}){
+function bridge(type,o={}){const mid='ar'+(bridge.n=(bridge.n||0)+1);
  const ink='currentColor', cB=o.mono?ink:BL, cR=o.mono?ink:RD, cG=o.mono?ink:GR;
  let s=`<svg viewBox="0 0 360 170" style="color:var(--ink)" xmlns="http://www.w3.org/2000/svg">`;
  s+=`<rect x="10" y="112" width="20" height="40" fill="#8a94a8"/><rect x="330" y="112" width="20" height="40" fill="#8a94a8"/>`;
@@ -420,10 +420,10 @@ function bridge(type,o={}){
   s+=`<rect x="22" y="${y-22}" width="316" height="5" fill="${cB}"/><rect x="22" y="${y-17}" width="316" height="12" fill="none" stroke="${ink}" stroke-width="1.5"/><rect x="22" y="${y-5}" width="316" height="5" fill="${cR}"/>`;
  }
  if(o.dim!==false){
-  s+=`<line x1="30" y1="140" x2="330" y2="140" stroke="${ink}" stroke-width="1" marker-start="url(#a)" marker-end="url(#a)"/><text x="180" y="136" font-size="11" text-anchor="middle" fill="${ink}">nhịp 30 cm</text>`;
+  s+=`<line x1="30" y1="140" x2="330" y2="140" stroke="${ink}" stroke-width="1" marker-start="url(#${mid})" marker-end="url(#${mid})"/><text x="180" y="136" font-size="11" text-anchor="middle" fill="${ink}">nhịp 30 cm</text>`;
  }
 // if(o.cl){s+=`<line x1="345" y1="${y}" x2="345" y2="152" stroke="${ink}" stroke-width="1"/><text x="352" y="${y+26}" font-size="9" fill="${ink}" transform="rotate(90 352 ${y+26})">thông thủy ${o.cl}</text>`}
- s+=`<defs><marker id="a" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L6 3L0 6z" fill="${ink}"/></marker></defs>`;
+ s+=`<defs><marker id="${mid}" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L6 3L0 6z" fill="${ink}"/></marker></defs>`;
  return s+'</svg>';
 }
 
